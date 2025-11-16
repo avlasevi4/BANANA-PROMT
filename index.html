@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Способы использования NanoBanana — 24 пользовательских приёма</title>
+<style>
+:root {
+  --bg:#0b0f14; --card:#111827; --muted:#94a3b8; --text:#e5e7eb;
+  --accent:#60a5fa; --accent2:#a78bfa; --stripe:rgba(255,255,255,.04); --border:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b0f14,#0f172a 60%);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial}
+.container{max-width:1080px;margin:0 auto;padding:32px 18px 64px}
+.header{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;letter-spacing:.3px;margin:6px 0 8px;font-size:clamp(26px,5vw,42px)}
+.sub{color:var(--muted);margin:0 0 24px;font-size:15px}
+.card{background:rgba(17,24,39,.7);border:1px solid var(--border);border-radius:16px;padding:18px 18px 6px;backdrop-filter:blur(6px);margin:18px 0 26px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.search{flex:1;min-width:220px;border:1px solid var(--border);background:#0b1220;color:#fff;padding:10px 12px;border-radius:12px;outline:none}
+button{cursor:pointer;border:1px solid var(--border);color:var(--text);background:#0f172a;border-radius:12px;padding:10px 14px;font-weight:600;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+button:hover{transform:translateY(-1px);border-color:var(--accent)}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:780px}
+thead th{position:sticky;top:0;background:#0f172a;border-bottom:1px solid var(--border);text-align:left;padding:12px 14px;font-size:14px;color:#cbd5e1;letter-spacing:.2px}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--border)}
+tbody tr.item:nth-child(4n+1) td, tbody tr.expand:nth-child(4n+2) td{background:var(--stripe)}
+td.num{width:64px;text-align:center;color:#a3bffa;font-variant-numeric:tabular-nums;white-space:nowrap}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.prompt-btn{
+  background:rgba(250,204,21,.12);
+  border:1px solid rgba(250,204,21,.5);
+  color:#facc15;
+  padding:6px 10px;
+  border-radius:10px;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+}
+
+.prompt-btn[aria-expanded="true"]{background:rgba(250,204,21,.25);}
+td.clickable .title{font-weight:700;overflow-wrap:anywhere;word-break:break-word}
+td.clickable .desc{color:var(--muted);font-size:13px;margin-top:4px;overflow-wrap:anywhere;word-break:break-word}
+tr.expand{display:none}
+tr.expand .extras{padding:6px 2px 10px}
+.label{font-weight:700;font-size:13px;color:#cbd5e1;margin:10px 0 8px}
+.prompt-block{margin:10px 0 14px;border:1px solid var(--border);border-radius:12px;background:#0e1626}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px солид var(--border)}
+.prompt-tag{font-weight:700;font-size:12px;color:#cbd5e1;opacity:.9}
+.copy-btn{border:1px solid var(--border); background:transparent; color:#cbd5e1; padding:6px 10px; border-radius:10px; font-weight:600; font-size:13px; opacity:.85}
+.copy-btn:hover{opacity:1}
+pre.code{white-space:pre-wrap;border:0;border-radius:0;padding:10px 12px;margin:0;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;font-size:14px;line-height:1.5; -webkit-user-select:text; user-select:text;}
+.footer{color:#a0a9b6;font-size:13px;margin-top:16px}
+
+
+.multi-icon{margin-left:4px;font-size:14px;vertical-align:middle;opacity:.9}
+/* Desktop */
+@media (min-width: 861px) {
+  td.clickable .desc { display: none; }
+}
+
+/* Mobile cards */
+@media (max-width: 860px) {
+  .container{padding:20px 12px 80px}
+  .table-wrap{overflow:visible;border:none;border-radius:0}
+  table, thead, tbody, th, td, tr{display:block; width:100%; min-width:0 !important}
+  table{min-width:0 !important}
+  thead{display:none}
+  tr.item{
+    margin:0;
+    border-top:1px solid var(--border);
+    background:#0f172a;
+  }
+  tr.item td{border:0; padding:12px 14px}
+  tbody td{border-bottom:0;}
+  td.num{width:auto; text-align:left; color:#a3bffa; margin-bottom:2px}
+  td.num::before{content:'№ '; opacity:.7}
+  td.clickable .title{font-size:16px}
+  td.clickable .desc{font-size:13px; margin-top:6px; display:block}
+  td.short{display:none !important}
+  tr.expand{display:none; border:0; background:#0f172a; margin-top:0}
+  tr.expand td{padding:6px 12px 12px}
+  .prompt-btn{
+    background:rgba(250,204,21,.12);
+    border:1px solid rgba(250,204,21,.5);
+    color:#facc15;
+    padding:6px 10px;
+    border-radius:10px;
+    font-weight:800;
+    font-size:12px;
+    letter-spacing:.6px;
+    text-transform:uppercase;
+  }
+
+  .copy-btn{padding:8px 12px; font-size:14px}
+  pre.code{font-size:15px}
+}
+/* Print */
+@media print {
+  .controls{display:none}
+  tr.expand{display:block}
+  .copy-btn,.prompt-btn{
+  background:rgba(250,204,21,.12);
+  border:1px solid rgba(250,204,21,.5);
+  color:#facc15;
+  padding:6px 10px;
+  border-radius:10px;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+}
+
+  td.clickable .desc{display:none}
+}
+
+.footer-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:16px;
+  font-size:13px;
+  color:#8a94a6;
+}
+@media(max-width:860px){
+  .footer-bar{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:4px;
+  }
+}
+
+
+/* Monolithic open card */
+tr.item.open td,
+tr.item.open + tr.expand.open td{
+  background: #0f172a !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+tr.item.open{
+  border-radius:14px 14px 0 0 !important;
+}
+tr.item.open + tr.expand.open{
+  border-radius:0 0 14px 14px !important;
+}
+@media(max-width:860px){
+  tr.item.open,
+  tr.item.open + tr.expand{
+    background:#0f172a !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="header">24 способа использования NanoBanana</h1>
+
+
+    
+    <div class="card">
+      <div class="controls">
+        <input id="q" class="search" placeholder="Поиск по названию или описанию…">
+        <button onclick="window.print()">Печать / PDF</button>
+      </div>
+      <div class="table-wrap">
+        <table id="methods">
+          <thead><tr><th>№</th><th>Приём</th><th>Краткое описание</th></tr></thead>
+          <tbody>
+
+<tr class="item" id="row-1" data-index="1">
+  <td class="num" data-label="№">1</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Удаление лишних объектов</div>
+      <button class="prompt-btn" data-for="1" aria-expanded="false" aria-controls="prompt-row-1">ПРОМТ</button>
+    </div>
+    <div class='desc'>Убирает людей, предметы или мусор с фото, восстанавливая фон.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Убирает людей, предметы или мусор с фото, восстанавливая фон.</td>
+</tr>
+<tr class="expand" id="prompt-row-1" data-for="1">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-1-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-1-1">Удали всех людей с фото.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-1-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-1-2">Удали (очки, шляпу, ремень и т.п.).</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-1-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-1-3">Удали урну в правом нижнем углу фото.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-2" data-index="2">
+  <td class="num" data-label="№">2</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Замена фона</div>
+      <button class="prompt-btn" data-for="2" aria-expanded="false" aria-controls="prompt-row-2">ПРОМТ</button>
+    </div>
+    <div class='desc'>Меняет окружение — лес, пляж, город, достопримечательности и т.д.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Меняет окружение — лес, пляж, город, достопримечательности и т.д.</td>
+</tr>
+<tr class="expand" id="prompt-row-2" data-for="2">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-2-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-2-1">Замени фон на лес.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-2-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-2-2">Замени фон на пляж.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-2-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-2-3">Сделай фото на фоне Эйфелевой башни.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-3" data-index="3">
+  <td class="num" data-label="№">3</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Изменение одежды <span class="multi-icon" title="В промптах этого приёма используются несколько фото">🖼️</span></div>
+      <button class="prompt-btn" data-for="3" aria-expanded="false" aria-controls="prompt-row-3">ПРОМТ</button>
+    </div>
+    <div class='desc'>Переодевание людей на фото в другую одежду или образ.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Переодевание людей на фото в другую одежду или образ.</td>
+</tr>
+<tr class="expand" id="prompt-row-3" data-for="3">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-3-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-3-1">Переодень женщину в красное платье и синюю соломенную шляпу.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-3-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-3-2">Переодень мужчину в чёрную футболку и синие джинсы.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3 <span class="multi-icon" title="В этом промпте используются несколько фото">🖼️</span></div>
+            <button class="copy-btn" data-target="prompt-3-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-3-3">Переодень мужчину с изображения 2 в одежду на изображении 1.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-4" data-index="4">
+  <td class="num" data-label="№">4</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Смена позы <span class="multi-icon" title="В промптах этого приёма используются несколько фото">🖼️</span></div>
+      <button class="prompt-btn" data-for="4" aria-expanded="false" aria-controls="prompt-row-4">ПРОМТ</button>
+    </div>
+    <div class='desc'>Изменение положения тела или повтор позы с другого фото.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Изменение положения тела или повтор позы с другого фото.</td>
+</tr>
+<tr class="expand" id="prompt-row-4" data-for="4">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1 <span class="multi-icon" title="В этом промпте используются несколько фото">🖼️</span></div>
+            <button class="copy-btn" data-target="prompt-4-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-4-1">Сделай персонажа с фото 1 строго в позе, изображённой на фото 2.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-4-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-4-2">Измени позу девушки на фото. Пусть она закинет обе руки себе за голову.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-5" data-index="5">
+  <td class="num" data-label="№">5</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Изменение выражения лица</div>
+      <button class="prompt-btn" data-for="5" aria-expanded="false" aria-controls="prompt-row-5">ПРОМТ</button>
+    </div>
+    <div class='desc'>Смена эмоций на лице: злость, радость, смех, страх и др.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Смена эмоций на лице: злость, радость, смех, страх и др.</td>
+</tr>
+<tr class="expand" id="prompt-row-5" data-for="5">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-5-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-5-1">Покажи злость.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-5-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-5-2">Покажи радость.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-5-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-5-3">Покажи смех.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 4</div>
+            <button class="copy-btn" data-target="prompt-5-4">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-5-4">Покажи страх.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 5</div>
+            <button class="copy-btn" data-target="prompt-5-5">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-5-5">Покажи брезгливость.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 6</div>
+            <button class="copy-btn" data-target="prompt-5-6">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-5-6">Покажи страсть.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 7</div>
+            <button class="copy-btn" data-target="prompt-5-7">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-5-7">Покажи удивление.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-6" data-index="6">
+  <td class="num" data-label="№">6</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Изменение волос и причёски</div>
+      <button class="prompt-btn" data-for="6" aria-expanded="false" aria-controls="prompt-row-6">ПРОМТ</button>
+    </div>
+    <div class='desc'>Перекраска волос, смена длины, формы и усов.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Перекраска волос, смена длины, формы и усов.</td>
+</tr>
+<tr class="expand" id="prompt-row-6" data-for="6">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-6-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-6-1">Измени цвет волос на красный, зеленый, рыжий, белый.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-6-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-6-2">Сделай её с короткими волосами.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-6-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-6-3">Сделай её со стрижкой 3 мм.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 4</div>
+            <button class="copy-btn" data-target="prompt-6-4">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-6-4">Сделай её с кудрями по пояс.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 5</div>
+            <button class="copy-btn" data-target="prompt-6-5">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-6-5">Сделай её со стрижкой каре.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 6</div>
+            <button class="copy-btn" data-target="prompt-6-6">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-6-6">Сделай её с синим ирокезом.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 7</div>
+            <button class="copy-btn" data-target="prompt-6-7">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-6-7">Сделай её с вьющимися усами.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 8</div>
+            <button class="copy-btn" data-target="prompt-6-8">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-6-8">Покрась усы в цвет волос.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-7" data-index="7">
+  <td class="num" data-label="№">7</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Изменение возраста</div>
+      <button class="prompt-btn" data-for="7" aria-expanded="false" aria-controls="prompt-row-7">ПРОМТ</button>
+    </div>
+    <div class='desc'>«Омолаживание» или «состаривание» человека на фото.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">«Омолаживание» или «состаривание» человека на фото.</td>
+</tr>
+<tr class="expand" id="prompt-row-7" data-for="7">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-7-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-7-1">Сделай её фото в старости 60 лет.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-7-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-7-2">Сделай её фото в старости 90 лет.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-7-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-7-3">Сделай её фото в молодости.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-8" data-index="8">
+  <td class="num" data-label="№">8</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Стилизация под живопись</div>
+      <button class="prompt-btn" data-for="8" aria-expanded="false" aria-controls="prompt-row-8">ПРОМТ</button>
+    </div>
+    <div class='desc'>Преобразование фото в картину, рисунок или мозаику.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Преобразование фото в картину, рисунок или мозаику.</td>
+</tr>
+<tr class="expand" id="prompt-row-8" data-for="8">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-8-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-8-1">Преобразуй фото в картину маслом.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-8-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-8-2">Преобразуй фото в рисунок простым карандашом.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-8-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-8-3">Преобразуй фото в детский рисунок.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 4</div>
+            <button class="copy-btn" data-target="prompt-8-4">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-8-4">Преобразуй фото в мозаику.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-9" data-index="9">
+  <td class="num" data-label="№">9</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Генерация постера</div>
+      <button class="prompt-btn" data-for="9" aria-expanded="false" aria-controls="prompt-row-9">ПРОМТ</button>
+    </div>
+    <div class='desc'>Создание постеров для журналов и фильмов.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Создание постеров для журналов и фильмов.</td>
+</tr>
+<tr class="expand" id="prompt-row-9" data-for="9">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-9-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-9-1">Сделай постер для модного журнала Vogue.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-9-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-9-2">Сделай постер для фантастического фильма.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-9-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-9-3">Сделай постер для фильма ужасов с названием "Тварь" в кино с 12 декабря.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 4</div>
+            <button class="copy-btn" data-target="prompt-9-4">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-9-4">Сделай постер для журнала PlayBoy.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-10" data-index="10">
+  <td class="num" data-label="№">10</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Смешивание изображений</div>
+      <button class="prompt-btn" data-for="10" aria-expanded="false" aria-controls="prompt-row-10">ПРОМТ</button>
+    </div>
+    <div class='desc'>Объединение людей с разных фото в одной сцене.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Объединение людей с разных фото в одной сцене.</td>
+</tr>
+<tr class="expand" id="prompt-row-10" data-for="10">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-10-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-10-1">Сделай фото, где человек с фото один будет стоять вместе с человеком с фото два. Они вместе обнимаются на фоне вечерней набережной курортного города.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-10-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-10-2">Сделай фото, где все эти люди сидят за одним столом, атмосфера семейного ужина в загородном доме.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-11" data-index="11">
+  <td class="num" data-label="№">11</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Замена предметов <span class="multi-icon" title="В промптах этого приёма используются несколько фото">🖼️</span></div>
+      <button class="prompt-btn" data-for="11" aria-expanded="false" aria-controls="prompt-row-11">ПРОМТ</button>
+    </div>
+    <div class='desc'>Подмена одного предмета другим в руках или в сцене.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Подмена одного предмета другим в руках или в сцене.</td>
+</tr>
+<tr class="expand" id="prompt-row-11" data-for="11">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-11-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-11-1">Замени стакан в руке человека на планшет.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-11-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-11-2">Замени вазу, стоящую на столе, на настольную лампу.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3 <span class="multi-icon" title="В этом промпте используются несколько фото">🖼️</span></div>
+            <button class="copy-btn" data-target="prompt-11-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-11-3">Замени предмет в руке персонажа на фото 1 предметом на фото 2.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-12" data-index="12">
+  <td class="num" data-label="№">12</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Добавление новых объектов</div>
+      <button class="prompt-btn" data-for="12" aria-expanded="false" aria-controls="prompt-row-12">ПРОМТ</button>
+    </div>
+    <div class='desc'>Добавление в сцену луны, пальм, птиц и других деталей.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Добавление в сцену луны, пальм, птиц и других деталей.</td>
+</tr>
+<tr class="expand" id="prompt-row-12" data-for="12">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-12-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-12-1">Добавь луну в небе.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-12-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-12-2">Добавь пальмы на фоне.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-12-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-12-3">Добавь птиц, летящих в небе.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-13" data-index="13">
+  <td class="num" data-label="№">13</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Изменение времени суток</div>
+      <button class="prompt-btn" data-for="13" aria-expanded="false" aria-controls="prompt-row-13">ПРОМТ</button>
+    </div>
+    <div class='desc'>Переключение сцены между днём, ночью, золотым часом и сумерками.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Переключение сцены между днём, ночью, золотым часом и сумерками.</td>
+</tr>
+<tr class="expand" id="prompt-row-13" data-for="13">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-13-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-13-1">Измени время суток на реалистичную тёмную ночь, естественно уменьши освещение, сделай источники света тусклыми, сохрани детали и атмосферу.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-13-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-13-2">Измени время суток на день.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-13-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-13-3">Измени время суток на золотой час.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 4</div>
+            <button class="copy-btn" data-target="prompt-13-4">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-13-4">Измени время суток на сумерки.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-14" data-index="14">
+  <td class="num" data-label="№">14</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Смена погоды</div>
+      <button class="prompt-btn" data-for="14" aria-expanded="false" aria-controls="prompt-row-14">ПРОМТ</button>
+    </div>
+    <div class='desc'>Смена сезона и погодных условий — лето, осень, дождь, туман.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Смена сезона и погодных условий — лето, осень, дождь, туман.</td>
+</tr>
+<tr class="expand" id="prompt-row-14" data-for="14">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-14-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-14-1">Сделай лето.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-14-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-14-2">Сделай осень.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-14-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-14-3">Сделай дождливую погоду.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 4</div>
+            <button class="copy-btn" data-target="prompt-14-4">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-14-4">Сделай ливень.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 5</div>
+            <button class="copy-btn" data-target="prompt-14-5">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-14-5">Сделай туман.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-15" data-index="15">
+  <td class="num" data-label="№">15</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Дизайн интерьера</div>
+      <button class="prompt-btn" data-for="15" aria-expanded="false" aria-controls="prompt-row-15">ПРОМТ</button>
+    </div>
+    <div class='desc'>Переделка интерьера по стилю, цветовой палитре и чертежам.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Переделка интерьера по стилю, цветовой палитре и чертежам.</td>
+</tr>
+<tr class="expand" id="prompt-row-15" data-for="15">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-15-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-15-1">Переделай дизайн интерьера в стиле лофт.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-15-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-15-2">Переделай дизайн интерьера в цветовой палитре с фото 1.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-15-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-15-3">Создай реалистичные фото дома на основе приложенного чертежа.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 4</div>
+            <button class="copy-btn" data-target="prompt-15-4">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-15-4">Создай реалистичное фото квартиры в стиле 3D-рендера на основе приложенного чертежа.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-16" data-index="16">
+  <td class="num" data-label="№">16</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Татуировки <span class="multi-icon" title="В промптах этого приёма используются несколько фото">🖼️</span></div>
+      <button class="prompt-btn" data-for="16" aria-expanded="false" aria-controls="prompt-row-16">ПРОМТ</button>
+    </div>
+    <div class='desc'>Добавление татуировок на тело человека с учётом формы и света.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Добавление татуировок на тело человека с учётом формы и света.</td>
+</tr>
+<tr class="expand" id="prompt-row-16" data-for="16">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1 <span class="multi-icon" title="В этом промпте используются несколько фото">🖼️</span></div>
+            <button class="copy-btn" data-target="prompt-16-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-16-1">Добавь тату на фото 1 на плечо человека, изображённого на фото 2.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-17" data-index="17">
+  <td class="num" data-label="№">17</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Добавление логотипов <span class="multi-icon" title="В промптах этого приёма используются несколько фото">🖼️</span></div>
+      <button class="prompt-btn" data-for="17" aria-expanded="false" aria-controls="prompt-row-17">ПРОМТ</button>
+    </div>
+    <div class='desc'>Нанесение логотипа с одного изображения на одежду на другом.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Нанесение логотипа с одного изображения на одежду на другом.</td>
+</tr>
+<tr class="expand" id="prompt-row-17" data-for="17">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1 <span class="multi-icon" title="В этом промпте используются несколько фото">🖼️</span></div>
+            <button class="copy-btn" data-target="prompt-17-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-17-1">Добавь логотип с фото 1 на футболку человека, изображённого на фото 2.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-18" data-index="18">
+  <td class="num" data-label="№">18</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Стикеры</div>
+      <button class="prompt-btn" data-for="18" aria-expanded="false" aria-controls="prompt-row-18">ПРОМТ</button>
+    </div>
+    <div class='desc'>Создание стикеров для соцсетей в мультяшном стиле.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Создание стикеров для соцсетей в мультяшном стиле.</td>
+</tr>
+<tr class="expand" id="prompt-row-18" data-for="18">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-18-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-18-1">Сделай стикер для социальной сети Телеграм с человеком с данного фото, в белой футболке, эмоция — улыбка, в мультяшном 2D стиле, с белой обводкой на тёмном фоне.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-19" data-index="19">
+  <td class="num" data-label="№">19</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Восстановление старых фото</div>
+      <button class="prompt-btn" data-for="19" aria-expanded="false" aria-controls="prompt-row-19">ПРОМТ</button>
+    </div>
+    <div class='desc'>Улучшение качества старых или испорченных фотографий.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Улучшение качества старых или испорченных фотографий.</td>
+</tr>
+<tr class="expand" id="prompt-row-19" data-for="19">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-19-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-19-1">Улучшить качество данной фотографии, сделать ультрареалистичной, цветной и современной.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-20" data-index="20">
+  <td class="num" data-label="№">20</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Изменение эпохи</div>
+      <button class="prompt-btn" data-for="20" aria-expanded="false" aria-controls="prompt-row-20">ПРОМТ</button>
+    </div>
+    <div class='desc'>Перенос одежды и атмосферы фото в другую историческую эпоху.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Перенос одежды и атмосферы фото в другую историческую эпоху.</td>
+</tr>
+<tr class="expand" id="prompt-row-20" data-for="20">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-20-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-20-1">Измени стиль фото в атмосфере одежды 1970 года в США.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-20-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-20-2">Измени стиль фото в атмосфере одежды 1960 года в СССР.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-20-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-20-3">Измени стиль фото в атмосфере одежды 1860 года в русской деревне.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 4</div>
+            <button class="copy-btn" data-target="prompt-20-4">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-20-4">Измени стиль фото в атмосфере одежды 17 века.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-21" data-index="21">
+  <td class="num" data-label="№">21</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Детские картинки</div>
+      <button class="prompt-btn" data-for="21" aria-expanded="false" aria-controls="prompt-row-21">ПРОМТ</button>
+    </div>
+    <div class='desc'>Создание раскрасок, детских 3D-рисунков и комиксов.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Создание раскрасок, детских 3D-рисунков и комиксов.</td>
+</tr>
+<tr class="expand" id="prompt-row-21" data-for="21">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-21-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-21-1">Сделай из данного изображения линейный рисунок-раскраску для детей без теней и градиентов.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-21-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-21-2">Раскрась изображение в стиле 3D.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 3</div>
+            <button class="copy-btn" data-target="prompt-21-3">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-21-3">Создай детский комикс из шести фрагментов с персонажем с приложенного фото.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-22" data-index="22">
+  <td class="num" data-label="№">22</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Четырёхпанельный разворот</div>
+      <button class="prompt-btn" data-for="22" aria-expanded="false" aria-controls="prompt-row-22">ПРОМТ</button>
+    </div>
+    <div class='desc'>Создание четырёх ракурсов персонажа в одном изображении.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Создание четырёх ракурсов персонажа в одном изображении.</td>
+</tr>
+<tr class="expand" id="prompt-row-22" data-for="22">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-22-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-22-1">Сделай четырёхпанельный разворот персонажа.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-23" data-index="23">
+  <td class="num" data-label="№">23</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Совмещение предметов</div>
+      <button class="prompt-btn" data-for="23" aria-expanded="false" aria-controls="prompt-row-23">ПРОМТ</button>
+    </div>
+    <div class='desc'>Объединение нескольких предметов или объектов в одной сцене.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Объединение нескольких предметов или объектов в одной сцене.</td>
+</tr>
+<tr class="expand" id="prompt-row-23" data-for="23">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-23-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-23-1">Сгенерируй фото, где будут все эти предметы мебели. Они находятся в одном интерьере. Стиль — сочетание современного минимализма с элементами неоклассики.</pre>
+        </div>
+        
+
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 2</div>
+            <button class="copy-btn" data-target="prompt-23-2">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-23-2">Соедини все эти объекты в одно изображение.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+
+<tr class="item" id="row-24" data-index="24">
+  <td class="num" data-label="№">24</td>
+  <td class="clickable" data-label="Приём">
+    <div class='title-row'>
+      <div class='title'>Копирование стиля текста</div>
+      <button class="prompt-btn" data-for="24" aria-expanded="false" aria-controls="prompt-row-24">ПРОМТ</button>
+    </div>
+    <div class='desc'>Замена текста на изображении с сохранением стиля шрифта.</div>
+  </td>
+  <td class="short" data-label="Краткое описание">Замена текста на изображении с сохранением стиля шрифта.</td>
+</tr>
+<tr class="expand" id="prompt-row-24" data-for="24">
+  <td></td>
+  <td colspan="2">
+    <div class="extras">
+      <div class="label">Примеры промптов</div>
+      
+        <div class="prompt-block">
+          <div class="prompt-head">
+            <div class="prompt-tag">Промпт 1</div>
+            <button class="copy-btn" data-target="prompt-24-1">📋 Копировать</button>
+          </div>
+          <pre class="code neutral" id="prompt-24-1">Замени текст на фото следующим текстом: "........", сохрани стиль исходного шрифта.</pre>
+        </div>
+        
+    </div>
+  </td>
+</tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="hint">🖼️ — используется несколько референсов (несколько фото).</div>
+
+<div class="footer-bar">
+  <div>© Авласевич Сергей</div>
+  <div>Версия: v1.0 • Сборка: 2025-11-16 22:52 GMT+3</div>
+</div>
+
+  </div>
+<script>
+
+const q = document.getElementById('q');
+const expandRows = Array.from(document.querySelectorAll('tr.expand'));
+const btns = Array.from(document.querySelectorAll('.prompt-btn'));
+
+// Изначально скрываем все блоки с промптами
+expandRows.forEach(tr => tr.style.display = 'none');
+
+function closeAllExcept(idToKeep) {
+  expandRows.forEach(tr => {
+    const id = tr.getAttribute('data-for');
+    const row = document.getElementById('row-' + id);
+    const btn = document.querySelector('.prompt-btn[data-for="' + id + '"]');
+    if (id !== idToKeep) {
+      tr.style.display = 'none';
+      tr.classList.remove('open');
+      if (row) row.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+btns.forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const id = btn.getAttribute('data-for');
+    const exp = document.getElementById('prompt-row-' + id);
+    const row = document.getElementById('row-' + id);
+    if (!exp || !row) return;
+
+    const shown = window.getComputedStyle(exp).display !== 'none';
+
+    if (shown) {
+      exp.style.display = 'none';
+      exp.classList.remove('open');
+      row.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    } else {
+      closeAllExcept(id);
+      exp.style.display = 'table-row';
+      exp.classList.add('open');
+      row.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+q.addEventListener('input', () => {
+  const term = q.value.trim().toLowerCase();
+  document.querySelectorAll('tr.item').forEach(row => {
+    const text = row.textContent.toLowerCase();
+    const visible = text.includes(term);
+    row.style.display = visible ? '' : 'none';
+    const id = row.getAttribute('data-index');
+    const exp = document.getElementById('prompt-row-' + id);
+    const btn = row.querySelector('.prompt-btn');
+    if (exp && !visible) {
+      exp.style.display = 'none';
+      exp.classList.remove('open');
+    }
+    if (btn && !visible) btn.setAttribute('aria-expanded', 'false');
+    if (!visible) row.classList.remove('open');
+  });
+});
+async function copyTextMobileSafe(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+    throw new Error('Clipboard API not available');
+  } catch (e) {
+    try {
+      const editable = document.createElement('div');
+      editable.contentEditable = 'true';
+      editable.style.position = 'fixed';
+      editable.style.left = '-10000px';
+      editable.style.whiteSpace = 'pre-wrap';
+      editable.textContent = text;
+      document.body.appendChild(editable);
+      const range = document.createRange();
+      range.selectNodeContents(editable);
+      const sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+      const ok = document.execCommand('copy');
+      sel.removeAllRanges(); document.body.removeChild(editable);
+      if (ok) return true;
+      throw new Error('execCommand failed');
+    } catch (err) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-10000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+        const ok2 = document.execCommand('copy'); document.body.removeChild(ta); return !!ok2;
+      } catch (err2) { return false; }
+    }
+  }
+}
+function showCopied(btn, ok) {
+  const original = btn.textContent;
+  btn.textContent = ok ? '✅ Скопировано!' : '❗ Не скопировано';
+  btn.disabled = true;
+  setTimeout(() => { btn.textContent = '📋 Копировать'; btn.disabled = false; }, 1500);
+}
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const targetId = btn.getAttribute('data-target');
+    const pre = document.getElementById(targetId);
+    const text = pre ? pre.innerText : '';
+    if (!text) return;
+    const ok = await copyTextMobileSafe(text);
+    showCopied(btn, ok);
+  });
+});
+</script>
+</body>
+</html>
